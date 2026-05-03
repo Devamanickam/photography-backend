@@ -1,0 +1,35 @@
+# version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    image: devamanickam/photography-backend:v1
+    environment:
+      - MONGO_URI=mongodb://mongo:27027/photographyBackend
+      # - MONGO_URI=mongodb+srv://Devamanickam:devamanickam@backenddatabase.wsgew.mongodb.net/photographyBackend?retryWrites=true&w=majority&appName=BackendDatabase
+    depends_on:
+      - mongo
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+
+  frontend:
+    build: ../photography-frontend/photography
+    ports:
+      - "3006:3006"
+    image: devamanickam/photography-frontend:v1
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:5000
+    depends_on:
+      - backend
+    volumes:
+      - ../frontend:/app
+      - .:/app/node_modules
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
