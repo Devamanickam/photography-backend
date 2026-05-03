@@ -20,10 +20,19 @@ app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 app.use(
   cors({
-    origin: "http://localhost:3006", // Allow requests from this origin
-    credentials: true, // Allow credentials (cookies, authorization headers)
-  })
+    origin: [
+      "http://localhost:3006", // local
+      "https://focus-on-me.vercel.app", // production
+    ],
+    credentials: true,
+  }),
 );
+// app.use(
+//   cors({
+//     origin: "http://localhost:3006", // Allow requests from this origin
+//     credentials: true, // Allow credentials (cookies, authorization headers)
+//   })
+// );
 app.use(bodyParser.json({ limit: "50mb" }));
 app.use(bodyParser.urlencoded({ extended: true, limit: "50mb" }));
 
@@ -34,7 +43,7 @@ app.get("/", (req, res) => {
 // Connect to MongoDB
 mongoose
   .connect(
-    "mongodb+srv://Devamanickam:devamanickam@backenddatabase.wsgew.mongodb.net/photographyBackend?retryWrites=true&w=majority&appName=BackendDatabase"
+    "mongodb+srv://Devamanickam:devamanickam@backenddatabase.wsgew.mongodb.net/photographyBackend?retryWrites=true&w=majority&appName=BackendDatabase",
   )
   .then(() => {
     console.log("Connected to Database !");
